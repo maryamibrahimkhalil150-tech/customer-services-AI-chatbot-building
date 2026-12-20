@@ -1,0 +1,16 @@
+{
+  "name": "By Jumfar Shopping Assistant",
+  "short_name": "By Jumfar",
+  "description": "Customer service AI chatbot and admin knowledge base for By Jumfar — Shoes, Bags, Laces, Henna & Fabrics.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#124E3B",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

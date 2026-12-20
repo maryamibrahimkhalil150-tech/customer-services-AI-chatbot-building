@@ -1,0 +1,19 @@
+{
+  "name": "by-jumfar-shopping-assistant",
+  "version": "1.0.0",
+  "description": "Customer service chatbot, editable admin portal, WhatsApp/Gmail forwarding, and 20-scenario test suite for By Jumfar.",
+  "main": "bot-engine.js",
+  "scripts": {
+    "test": "node tests.js"
+  },
+  "keywords": [
+    "chatbot",
+    "customer-service",
+    "ecommerce",
+    "by-jumfar",
+    "nigeria",
+    "whatsapp"
+  ],
+  "license": "UNLICENSED",
+  "private": true
+}

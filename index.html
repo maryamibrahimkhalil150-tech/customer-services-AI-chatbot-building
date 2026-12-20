@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>By Jumfar — Customer Service Chatbot &amp; Admin</title>
+  <meta name="description" content="Professional customer service AI chatbot and admin knowledge base for By Jumfar — Shoes, Bags, Laces, Henna &amp; Fabrics." />
+  <meta name="theme-color" content="#124E3B" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Open conversations menu" title="Conversations">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div id="brandMark" class="brand-mark" aria-hidden="true">BJ</div>
+        <div class="brand-copy">
+          <h1 id="topbarBizName" class="brand-title">By Jumfar</h1>
+          <div class="brand-subtitle">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="topbarBotSubtitle">By Jumfar Shopping Assistant • 24/7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="humanTopBtn" class="icon-btn accent" type="button" title="Speak to a human support agent">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="desktop-label">Speak to a human</span>
+        </button>
+        <button id="toggleAdminBtn" class="icon-btn" type="button" aria-pressed="false" title="Open Admin Knowledge Base">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span id="toggleAdminLabel">Admin</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-body">
+      <!-- CHAT VIEW -->
+      <section id="chatView" class="view active" aria-label="Customer Service Chat">
+        <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+        <aside id="sidebar" class="sidebar" aria-label="Conversation history and business details">
+          <div class="sidebar-section">
+            <button id="newChatBtn" class="new-chat-btn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              New Conversation
+            </button>
+          </div>
+
+          <div class="sidebar-section" style="padding-bottom: 6px; border-bottom: none;">
+            <div class="sidebar-heading">
+              <span>Conversation History</span>
+              <span id="historyCount" style="font-weight: 600;">1</span>
+            </div>
+          </div>
+
+          <div id="historyList" class="history-list"></div>
+
+          <div class="sidebar-section" style="border-top: 1px solid var(--border); border-bottom: none;">
+            <div id="sidebarBizCard" class="biz-card"></div>
+            <button id="humanSidebarBtn" class="human-sidebar-btn" type="button">
+              Speak to a human agent
+            </button>
+          </div>
+        </aside>
+
+        <main class="chat-panel">
+          <div id="placeholderBanner" class="chat-subbanner">
+            <span><strong>Setup reminder:</strong> Brand colours, delivery &amp; payment details, return policy, and product prices are still placeholders. Unknown questions can be forwarded to your WhatsApp or Gmail.</span>
+            <button id="bannerAdminBtn" type="button">Update in Admin</button>
+          </div>
+
+          <div id="messagesScroll" class="messages-scroll" role="log" aria-live="polite" aria-label="Chat messages">
+            <div id="messagesInner" class="messages-inner"></div>
+          </div>
+
+          <div class="composer-area">
+            <div class="composer-inner">
+              <div id="quickReplies" class="quick-replies" role="list" aria-label="Quick reply buttons"></div>
+
+              <form id="chatForm" class="composer-row" autocomplete="off">
+                <div class="composer-input-wrap">
+                  <label for="chatInput" class="sr-only">Type your message</label>
+                  <textarea id="chatInput" class="composer-input" rows="1" placeholder="Ask about shoes, bags, laces, henna, fabrics, orders, or delivery..."></textarea>
+                </div>
+                <button id="sendBtn" class="send-btn" type="submit" aria-label="Send message" title="Send">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </form>
+
+              <div class="composer-footnote">
+                <span>Please never share passwords, PINs, OTPs, or card numbers in this chat.</span>
+                <span id="footnoteContact">WhatsApp: 08167144480 • Open 24/7</span>
+              </div>
+            </div>
+          </div>
+        </main>
+      </section>
+
+      <!-- ADMIN VIEW -->
+      <section id="adminView" class="view" aria-label="Admin Area">
+        <div class="admin-shell">
+          <div class="admin-header">
+            <div class="admin-header-top">
+              <div>
+                <h2 class="admin-title">Admin Knowledge Base &amp; Settings</h2>
+                <p class="admin-subtitle">Update By Jumfar's business details, brand colours, products, prices (₦), FAQs, chatbot responses, and review customer requests.</p>
+              </div>
+              <div class="btn-row" style="margin-top: 0;">
+                <button id="exportJsonBtn" class="btn btn-sm" type="button">Export Backup</button>
+                <label class="btn btn-sm" for="importJsonInput" style="cursor: pointer;">Import Backup</label>
+                <input id="importJsonInput" type="file" accept=".json,application/json" class="sr-only" />
+                <button id="resetDefaultsBtn" class="btn btn-sm btn-danger" type="button">Reset Defaults</button>
+              </div>
+            </div>
+
+            <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
+              <button class="admin-tab active" data-tab="business" role="tab" aria-selected="true" type="button">Business &amp; Brand</button>
+              <button class="admin-tab" data-tab="products" role="tab" aria-selected="false" type="button">Products &amp; Prices <span id="tabCountProducts" class="tab-count">5</span></button>
+              <button class="admin-tab" data-tab="faqs" role="tab" aria-selected="false" type="button">FAQs <span id="tabCountFaqs" class="tab-count">10</span></button>
+              <button class="admin-tab" data-tab="responses" role="tab" aria-selected="false" type="button">Bot Responses</button>
+              <button class="admin-tab" data-tab="requests" role="tab" aria-selected="false" type="button">Customer Requests <span id="tabCountRequests" class="tab-count">0</span></button>
+              <button class="admin-tab" data-tab="tests" role="tab" aria-selected="false" type="button">Test Lab (20)</button>
+            </nav>
+          </div>
+
+          <div id="adminContent" class="admin-content">
+            <div id="adminContainer" class="admin-container"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="bot-engine.js"></script>
+  <script src="tests.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
